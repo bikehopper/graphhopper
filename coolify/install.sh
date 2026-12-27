@@ -1,9 +1,12 @@
-#!/bin/sh
+#!/usr/bin/env bash
+
+NODE_VER="${INSTALL_NODE_VERSION:-26}"
+
 check_node() {
     if which node > /dev/null
     then
         node_version=$(node -v | grep -Eo '[0-9]+' | head -1)
-        if [ $node_version -eq 22 ]
+        if [ "$node_version" -eq "$NODE_VER" ]
         then
             return 1
         fi
@@ -21,8 +24,8 @@ then
     export NVM_DIR="$HOME/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
     [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-    nvm install 22
-    nvm use 22
+    nvm install $NODE_VER
+    nvm use $NODE_VER
 fi
 npx --yes @bikehopper/data-mirror -f gtfs,osm,elevation # download data
 mvn clean install -DskipTests # install dependencies
