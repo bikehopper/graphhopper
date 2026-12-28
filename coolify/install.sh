@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
 NODE_VER="${INSTALL_NODE_VERSION:-26}"
 
