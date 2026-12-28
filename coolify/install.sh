@@ -20,6 +20,10 @@ has_node=$?
 # detect and install node version if necessary
 if [ "$has_node" -eq "0" ] 
 then
+    # node 26 dependency thats not present on minimal docker image
+    apt update && apt install -y libatomic1
+
+    # install node using nvm
     curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
     export NVM_DIR="$HOME/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
